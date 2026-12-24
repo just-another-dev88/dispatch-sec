@@ -1,4 +1,4 @@
-name: Deploy to Cloudflare Workers
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -11,37 +11,28 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 concurrency:
-  group: deploy-dispatch-security
+  group: pages
   cancel-in-progress: false
 
 jobs:
   validate:
-    name: Validate assets & Wrangler config
+    name: Validate static site
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
       - name: Verify required files & JS syntax
         run: |
           for file in \
-            wrangler.jsonc \
             public/index.html \
             public/styles.css \
             public/script.js \
             public/404.html \
-            public/_headers \
             public/assets/hero-residence.webp \
             public/assets/smart-interior.webp \
             public/assets/networking-rack.webp; do
@@ -49,44 +40,26 @@ jobs:
           done
           node --check public/script.js
 
-      - name: Wrangler dry-run deploy
-        run: npx wrangler deploy --dry-run
-
   deploy:
-    name: Deploy to dispatch-security.rain-dev.net
+    name: Deploy to GitHub Pages
     needs: validate
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
         with:
-          node-version: 22
-          cache: npm
+          path: ./public
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Check Cloudflare deployment secrets
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
-            echo "::error::Missing CLOUDFLARE_API_TOKEN secret. Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID under Settings -> Secrets and variables -> Actions in GitHub, then re-run this workflow."
-            exit 1
-          fi
-          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::error::Missing CLOUDFLARE_ACCOUNT_ID secret. Add CLOUDFLARE_ACCOUNT_ID under Settings -> Secrets and variables -> Actions in GitHub, then re-run this workflow."
-            exit 1
-          fi
-
-      - name: Deploy to Cloudflare Workers
-        uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
