@@ -1,0 +1,92 @@
+name: Deploy to Cloudflare Workers
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-dispatch-security
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate assets & Wrangler config
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify required files & JS syntax
+        run: |
+          for file in \
+            wrangler.jsonc \
+            public/index.html \
+            public/styles.css \
+            public/script.js \
+            public/404.html \
+            public/_headers \
+            public/assets/hero-residence.webp \
+            public/assets/smart-interior.webp \
+            public/assets/networking-rack.webp; do
+            test -f "$file" || { echo "Missing required file: $file" >&2; exit 1; }
+          done
+          node --check public/script.js
+
+      - name: Wrangler dry-run deploy
+        run: npx wrangler deploy --dry-run
+
+  deploy:
+    name: Deploy to dispatch-security.rain-dev.net
+    needs: validate
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check Cloudflare deployment secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Missing CLOUDFLARE_API_TOKEN secret. Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID under Settings -> Secrets and variables -> Actions in GitHub, then re-run this workflow."
+            exit 1
+          fi
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Missing CLOUDFLARE_ACCOUNT_ID secret. Add CLOUDFLARE_ACCOUNT_ID under Settings -> Secrets and variables -> Actions in GitHub, then re-run this workflow."
+            exit 1
+          fi
+
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

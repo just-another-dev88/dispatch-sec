@@ -1,0 +1,14 @@
+{
+  "name": "dispatch-security",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Dispatch Security and Automation website hosted on Cloudflare Workers Static Assets.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "wrangler deploy --dry-run"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}
