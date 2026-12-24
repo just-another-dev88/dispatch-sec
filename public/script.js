@@ -218,7 +218,6 @@
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => selectTab(tab, false));
       tab.addEventListener('focus', () => {
-        // Selection follows focus (instant client-side panels, no network fetch)
         if (tab.getAttribute('aria-selected') !== 'true') {
           selectTab(tab, false);
         }
@@ -234,127 +233,127 @@
   }
 
   /* ========================================================================
-     3. Outage & Failover Simulator
+     3. Outage Protection Simulator (Plain Language)
      ======================================================================== */
-  function initFailoverSimulator() {
+  function initOutageSimulator() {
     const buttons = [...document.querySelectorAll('[data-scenario]')];
     if (!buttons.length) return;
 
     const scenarios = {
       normal: {
-        headline: 'Normal Operation — All primary links nominal and isolated.',
-        detail: 'Video stays inside the home on RAID-1 storage, automations run locally with zero cloud dependency, and the WireGuard remote configuration interface remains key-locked with zero open firewall ports.',
+        headline: 'Normal Day — Everything runs quietly and privately inside your property.',
+        detail: 'Cameras record directly to locked on-site storage, lights and locks work locally without waiting on outside servers, and your internet traffic stays separated and protected from trackers.',
         paths: {
-          'path-grid-ups': 'is-active',
-          'path-ups-gw': 'is-active',
-          'path-fiber-gw': 'is-active',
-          'path-cell-gw': '',
-          'path-gw-nvr': 'is-active',
-          'path-gw-auto': 'is-active',
-          'path-gw-wg': 'is-active'
+          'path-grid-battery': 'is-active',
+          'path-battery-hub': 'is-active',
+          'path-main-hub': 'is-active',
+          'path-backup-hub': '',
+          'path-hub-cam': 'is-active',
+          'path-hub-smart': 'is-active',
+          'path-hub-phone': 'is-active'
         },
         nodes: {
-          'node-grid': { state: 'is-ok', text: 'ONLINE · 120V/230V' },
-          'node-fiber': { state: 'is-ok', text: 'ACTIVE · LOW LATENCY' },
-          'node-cell': { state: 'is-ok', text: 'STANDBY · READY' },
-          'node-ups': { state: 'is-ok', text: 'PASS-THROUGH · 100% CHARGED' },
-          'node-gw': { state: 'is-ok', text: 'HEALTHY · 0 OPEN PORTS' },
-          'node-nvr': { state: 'is-ok', text: 'RECORDING · AIR-GAPPED' },
-          'node-auto': { state: 'is-ok', text: 'LOCAL EXECUTION · <30ms' },
-          'node-wg': { state: 'is-ok', text: 'ENCRYPTED · CLIENT-GATED' }
+          'node-power': { state: 'is-ok', text: 'On & steady' },
+          'node-main': { state: 'is-ok', text: 'Connected' },
+          'node-backup': { state: 'is-ok', text: 'Cellular or Satellite · Ready' },
+          'node-battery': { state: 'is-ok', text: 'Fully charged' },
+          'node-hub': { state: 'is-ok', text: 'Protected & running' },
+          'node-cam': { state: 'is-ok', text: 'Recording privately' },
+          'node-smart': { state: 'is-ok', text: 'Responding instantly' },
+          'node-phone': { state: 'is-ok', text: 'Encrypted · You hold the off switch' }
         },
-        telemetry: {
-          cctv: { text: 'ACTIVE · 100% LOCAL', tone: '', note: 'Continuous 4K PoE capture to mirrored NVR drives.' },
-          auto: { text: 'ONLINE · 14ms LOCAL', tone: '', note: 'All wall keypads, schedules, and sensors active.' },
-          wan: { text: 'AC + FIBER PRIMARY', tone: '', note: 'UPS at 100%; 5G/SAT standby link monitored.' },
-          remote: { text: 'READY · WG-0 STANDBY', tone: '', note: 'Owner kill switch armed; zero exposed ports.' }
+        summary: {
+          cctv: { text: 'Active on-site', tone: '', note: 'Video stays on your property with duplicate drive protection.' },
+          auto: { text: 'Working normally', tone: '', note: 'All wall switches, schedules, and doors respond right away.' },
+          power: { text: 'Main power & internet', tone: '', note: 'Battery fully charged; backup internet standing by.' },
+          remote: { text: 'Ready when you are', tone: '', note: 'Private phone viewing works anytime; remote help stays off until enabled.' }
         }
       },
-      'isp-cut': {
-        headline: 'ISP Fiber Cut — Automatic failover to 5G / Satellite in under 3 seconds.',
-        detail: 'When primary fiber drops, the dual-WAN gateway promotes the cellular or satellite link transparently. Local camera recording and home automations never blink, and encrypted WireGuard remote viewing re-establishes over the backup path.',
+      'internet-out': {
+        headline: 'Internet Goes Out — Backup internet takes over within seconds.',
+        detail: 'When your main street line drops, the Dispatch Private Hub switches automatically to cellular or satellite backup. Cameras never stop recording, smart switches keep responding inside the building, and mobile alerts stay online.',
         paths: {
-          'path-grid-ups': 'is-active',
-          'path-ups-gw': 'is-active',
-          'path-fiber-gw': 'is-offline',
-          'path-cell-gw': 'is-backup',
-          'path-gw-nvr': 'is-active',
-          'path-gw-auto': 'is-active',
-          'path-gw-wg': 'is-backup'
+          'path-grid-battery': 'is-active',
+          'path-battery-hub': 'is-active',
+          'path-main-hub': 'is-offline',
+          'path-backup-hub': 'is-backup',
+          'path-hub-cam': 'is-active',
+          'path-hub-smart': 'is-active',
+          'path-hub-phone': 'is-backup'
         },
         nodes: {
-          'node-grid': { state: 'is-ok', text: 'ONLINE · 120V/230V' },
-          'node-fiber': { state: 'is-down', text: 'LINK DOWN · NO CARRIER' },
-          'node-cell': { state: 'is-warn', text: 'FAILOVER ACTIVE · 5G/SAT' },
-          'node-ups': { state: 'is-ok', text: 'PASS-THROUGH · 100% CHARGED' },
-          'node-gw': { state: 'is-warn', text: 'REROUTED · WAN 2 ACTIVE' },
-          'node-nvr': { state: 'is-ok', text: 'RECORDING · ZERO DROP' },
-          'node-auto': { state: 'is-ok', text: 'LOCAL EXECUTION · <30ms' },
-          'node-wg': { state: 'is-warn', text: 'RE-TUNNELED · WAN 2' }
+          'node-power': { state: 'is-ok', text: 'On & steady' },
+          'node-main': { state: 'is-down', text: 'Outage detected' },
+          'node-backup': { state: 'is-warn', text: 'Backup online · Active' },
+          'node-battery': { state: 'is-ok', text: 'Fully charged' },
+          'node-hub': { state: 'is-warn', text: 'Switched to backup line' },
+          'node-cam': { state: 'is-ok', text: 'Recording · Zero gap' },
+          'node-smart': { state: 'is-ok', text: 'Responding instantly' },
+          'node-phone': { state: 'is-warn', text: 'Connected via backup' }
         },
-        telemetry: {
-          cctv: { text: 'ACTIVE · 0 FRAMES LOST', tone: '', note: 'Air-gapped PoE LAN unaffected by ISP failure.' },
-          auto: { text: 'ONLINE · 14ms LOCAL', tone: '', note: 'Zero reliance on external fiber or DNS.' },
-          wan: { text: 'FAILOVER · 5G/SAT LIVE', tone: 'is-warn', note: 'Primary fiber cut; backup WAN carrying alerts.' },
-          remote: { text: 'LIVE VIA WAN 2', tone: 'is-warn', note: 'WireGuard endpoint shifted automatically.' }
+        summary: {
+          cctv: { text: 'Recording non-stop', tone: '', note: 'Cameras never depend on outside internet to save video.' },
+          auto: { text: 'Working normally', tone: '', note: 'Lights, climate, and locks continue working locally.' },
+          power: { text: 'Backup internet live', tone: 'is-warn', note: 'Main line is down; backup connection carries alerts seamlessly.' },
+          remote: { text: 'Reachable via backup', tone: 'is-warn', note: 'Your phone reconnects automatically without any setup.' }
         }
       },
-      'power-outage': {
-        headline: 'Grid Power Outage — Pure sine-wave UPS sustains core security stack.',
-        detail: 'Utility AC drops out; the rackmount UPS switches instantaneously with no reboot. Exterior PoE cameras, the RAID-1 NVR, dual-WAN gateway, and emergency lighting automations remain continuously powered while non-essential loads stay shed.',
+      'power-out': {
+        headline: 'Power Outage — Battery backup keeps your core protection running.',
+        detail: 'When utility electricity goes dark, battery backup takes over instantly with no restart. Security cameras, your on-site recorder, essential lighting and locks, and backup internet stay powered so there is no blind spot.',
         paths: {
-          'path-grid-ups': 'is-offline',
-          'path-ups-gw': 'is-backup',
-          'path-fiber-gw': 'is-offline',
-          'path-cell-gw': 'is-backup',
-          'path-gw-nvr': 'is-active',
-          'path-gw-auto': 'is-active',
-          'path-gw-wg': 'is-backup'
+          'path-grid-battery': 'is-offline',
+          'path-battery-hub': 'is-backup',
+          'path-main-hub': 'is-offline',
+          'path-backup-hub': 'is-backup',
+          'path-hub-cam': 'is-active',
+          'path-hub-smart': 'is-active',
+          'path-hub-phone': 'is-backup'
         },
         nodes: {
-          'node-grid': { state: 'is-down', text: 'BLACKOUT · 0V INPUT' },
-          'node-fiber': { state: 'is-down', text: 'ISP NODE OFFLINE' },
-          'node-cell': { state: 'is-warn', text: 'BATTERY-BACKED 5G/SAT' },
-          'node-ups': { state: 'is-warn', text: 'ON BATTERY · 84% (~72m)' },
-          'node-gw': { state: 'is-warn', text: 'UPS + WAN 2 ACTIVE' },
-          'node-nvr': { state: 'is-ok', text: 'RECORDING · PROTECTED' },
-          'node-auto': { state: 'is-ok', text: 'ESSENTIAL SCENES LIVE' },
-          'node-wg': { state: 'is-warn', text: 'LOW-BANDWIDTH ALERTING' }
+          'node-power': { state: 'is-down', text: 'Electricity out' },
+          'node-main': { state: 'is-down', text: 'Neighborhood line out' },
+          'node-backup': { state: 'is-warn', text: 'Battery-powered · Active' },
+          'node-battery': { state: 'is-warn', text: 'Running on battery (~72 min)' },
+          'node-hub': { state: 'is-warn', text: 'Battery + backup active' },
+          'node-cam': { state: 'is-ok', text: 'Recording · Protected' },
+          'node-smart': { state: 'is-ok', text: 'Essential controls live' },
+          'node-phone': { state: 'is-warn', text: 'Essential alerts active' }
         },
-        telemetry: {
-          cctv: { text: 'ACTIVE · ON UPS', tone: '', note: 'All PoE cameras recording smoothly without reboot.' },
-          auto: { text: 'ONLINE · SAFE MODE', tone: 'is-warn', note: 'Entry locks, sensors, and egress lighting prioritized.' },
-          wan: { text: 'UPS + 5G BACKUP', tone: 'is-warn', note: 'Est. 72 min runtime remaining (expandable to 8h+).' },
-          remote: { text: 'ALERTS + WG ACTIVE', tone: 'is-warn', note: 'Compact event clips remain reachable away from home.' }
+        summary: {
+          cctv: { text: 'Protected on battery', tone: '', note: 'Cameras keep capturing smoothly without rebooting.' },
+          auto: { text: 'Essential mode active', tone: 'is-warn', note: 'Entry locks, sensors, and safety lighting stay prioritized.' },
+          power: { text: 'Battery + backup line', tone: 'is-warn', note: 'Roughly 72 minutes typical (expandable to 8+ hours or generator).' },
+          remote: { text: 'Alerts stay online', tone: 'is-warn', note: 'Important clips and status checks remain reachable on your phone.' }
         }
       },
-      'cloud-outage': {
-        headline: 'Third-Party Cloud Outage — Zero impact inside your Dispatch home.',
-        detail: 'While cloud-tethered cameras and smart switches go offline across the neighborhood, every Dispatch camera, NVR, wall keypad, lock, and remote WireGuard peer continues working normally because no vendor cloud sits in the critical path.',
+      'cloud-out': {
+        headline: 'Cloud Service Outage — No disruption inside your Dispatch property.',
+        detail: 'When outside app providers suffer outages, ordinary cloud cameras and smart switches can stop working. Dispatch systems keep recording, switching, and connecting directly to your phone because no outside company sits in the middle.',
         paths: {
-          'path-grid-ups': 'is-active',
-          'path-ups-gw': 'is-active',
-          'path-fiber-gw': 'is-active',
-          'path-cell-gw': '',
-          'path-gw-nvr': 'is-active',
-          'path-gw-auto': 'is-active',
-          'path-gw-wg': 'is-active'
+          'path-grid-battery': 'is-active',
+          'path-battery-hub': 'is-active',
+          'path-main-hub': 'is-active',
+          'path-backup-hub': '',
+          'path-hub-cam': 'is-active',
+          'path-hub-smart': 'is-active',
+          'path-hub-phone': 'is-active'
         },
         nodes: {
-          'node-grid': { state: 'is-ok', text: 'ONLINE · 120V/230V' },
-          'node-fiber': { state: 'is-ok', text: 'ACTIVE · LOW LATENCY' },
-          'node-cell': { state: 'is-ok', text: 'STANDBY · READY' },
-          'node-ups': { state: 'is-ok', text: 'PASS-THROUGH · 100% CHARGED' },
-          'node-gw': { state: 'is-ok', text: 'HEALTHY · NO CLOUD REQ' },
-          'node-nvr': { state: 'is-ok', text: 'RECORDING · SOVEREIGN' },
-          'node-auto': { state: 'is-ok', text: 'LOCAL EXECUTION · <30ms' },
-          'node-wg': { state: 'is-ok', text: 'DIRECT PEER · NO RELAY' }
+          'node-power': { state: 'is-ok', text: 'On & steady' },
+          'node-main': { state: 'is-ok', text: 'Connected' },
+          'node-backup': { state: 'is-ok', text: 'Cellular or Satellite · Ready' },
+          'node-battery': { state: 'is-ok', text: 'Fully charged' },
+          'node-hub': { state: 'is-ok', text: 'Self-contained & safe' },
+          'node-cam': { state: 'is-ok', text: 'Recording privately' },
+          'node-smart': { state: 'is-ok', text: 'Working normally' },
+          'node-phone': { state: 'is-ok', text: 'Direct phone link active' }
         },
-        telemetry: {
-          cctv: { text: 'UNAFFECTED · LOCAL', tone: '', note: 'No vendor server required to record or scrub history.' },
-          auto: { text: 'UNAFFECTED · 14ms', tone: '', note: 'Local controller executes every scene on-premise.' },
-          wan: { text: 'AC + FIBER PRIMARY', tone: '', note: 'Outbound camera telemetry already blocked by policy.' },
-          remote: { text: 'DIRECT P2P ACTIVE', tone: '', note: 'Phone connects directly home over WireGuard.' }
+        summary: {
+          cctv: { text: 'Completely unaffected', tone: '', note: 'No outside server needed to record or review footage.' },
+          auto: { text: 'Completely unaffected', tone: '', note: 'Schedules and wall switches run right inside your building.' },
+          power: { text: 'Main power & internet', tone: '', note: 'Outside trackers and unneeded data sharing stay blocked.' },
+          remote: { text: 'Direct link working', tone: '', note: 'Your phone talks directly to your property without middlemen.' }
         }
       }
     };
@@ -394,14 +393,14 @@
       if (headlineEl) headlineEl.textContent = data.headline;
       if (detailEl) detailEl.textContent = data.detail;
 
-      setVal('tel-cctv', data.telemetry.cctv.text, data.telemetry.cctv.tone);
-      setVal('tel-cctv-note', data.telemetry.cctv.note, '');
-      setVal('tel-auto', data.telemetry.auto.text, data.telemetry.auto.tone);
-      setVal('tel-auto-note', data.telemetry.auto.note, '');
-      setVal('tel-wan', data.telemetry.wan.text, data.telemetry.wan.tone);
-      setVal('tel-wan-note', data.telemetry.wan.note, '');
-      setVal('tel-remote', data.telemetry.remote.text, data.telemetry.remote.tone);
-      setVal('tel-remote-note', data.telemetry.remote.note, '');
+      setVal('tel-cctv', data.summary.cctv.text, data.summary.cctv.tone);
+      setVal('tel-cctv-note', data.summary.cctv.note, '');
+      setVal('tel-auto', data.summary.auto.text, data.summary.auto.tone);
+      setVal('tel-auto-note', data.summary.auto.note, '');
+      setVal('tel-power', data.summary.power.text, data.summary.power.tone);
+      setVal('tel-power-note', data.summary.power.note, '');
+      setVal('tel-remote', data.summary.remote.text, data.summary.remote.tone);
+      setVal('tel-remote-note', data.summary.remote.note, '');
     };
 
     buttons.forEach((btn) => {
@@ -410,88 +409,88 @@
   }
 
   /* ========================================================================
-     4. Zero-Trust VLAN Blueprint Inspector
+     4. Traffic Privacy Explorer (Plain Language)
      ======================================================================== */
-  function initVlanInspector() {
-    const buttons = [...document.querySelectorAll('[data-vlan]')];
+  function initTrafficPrivacyExplorer() {
+    const buttons = [...document.querySelectorAll('[data-privacy]')];
     if (!buttons.length) return;
 
-    const zones = {
-      vlan10: {
-        badge: 'SUBNET 10.10.10.0/24 // TRUSTED',
-        title: 'VLAN 10 · Trusted Household',
-        rationale: 'Reserved strictly for family phones, laptops, and personal workstations. Devices in this zone can initiate encrypted sessions down into the NVR and local automation controller for viewing and control, while compromised IoT or guest hardware can never initiate traffic back into personal computers.',
-        hardware: ['Personal Phones', 'Workstations & Laptops', 'Encrypted Home NAS'],
-        posture: 'High Trust · Initiator Only',
-        wan: 'Allowed via local DNS telemetry filter (DoH/DoT enforced).',
-        rule: 'Allow established/related replies only; outbound access permitted to VLAN 20 & VLAN 30 management ports.'
+    const lanes = {
+      cameras: {
+        kicker: 'Stays strictly inside your property',
+        title: 'Camera Footage',
+        rationale: 'Think of your security cameras as living in a sealed room with a private hallway straight to your recorder. Even when you are connected to the internet, your cameras are blocked from sending video or activity reports to outside companies or unknown servers. Only you—and people you explicitly approve—can view clips directly from your phone.',
+        examples: ['Home & Office Cameras', 'Entrance & Perimeter Video', 'On-Site Storage Unit'],
+        goes: 'Straight from your cameras to your locked on-site recorder, and directly to your phone when you check in.',
+        blocks: 'No outside cloud uploads, no strangers scanning for open cameras, and no hidden manufacturer data sharing.',
+        why: 'Your private routines, family moments, staff movements, and customer spaces never leave your control.'
       },
-      vlan20: {
-        badge: 'SUBNET 10.10.20.0/24 // AUTOMATION & IOT',
-        title: 'VLAN 20 · Smart Home & IoT',
-        rationale: 'Houses lighting bridges, thermostats, shading controllers, smart appliances, and media boxes. Local automation hubs talk cleanly within this segment, while outbound cloud access is restricted per device and blocked from sniffing or reaching personal files in VLAN 10.',
-        hardware: ['Wall Keypads & Dimmers', 'HVAC & Shading Hubs', 'Perimeter Sensors', 'Smart Locks'],
-        posture: 'Segmented · Least Privilege',
-        wan: 'Selective allow-list only; vendor telemetry domains sinkholed locally.',
-        rule: 'Drop all new connections to VLAN 10, VLAN 30, and VLAN 40; allow responses back to established requests.'
+      devices: {
+        kicker: 'Protected lane for work and personal files',
+        title: 'Personal & Business Devices',
+        rationale: 'Your everyday phones, work laptops, accounting computers, and checkout terminals sit in their own trusted private lane. They can reach everything they need—including your cameras and controls—while smart appliances, guest phones, and outside visitors cannot reach back in to snoop or spread trouble.',
+        examples: ['Personal Phones & Laptops', 'Office Computers', 'Point-of-Sale & Shared Drives'],
+        goes: 'Directly to the websites and services you choose, with hidden trackers quietly stripped away along the way.',
+        blocks: 'Outside ads, background tracking requests, and unwanted connections from smart gadgets or guest Wi-Fi.',
+        why: 'Confidential documents, banking, customer records, and family photos stay shielded from riskier devices on the same property.'
       },
-      vlan30: {
-        badge: 'SUBNET 10.10.30.0/24 // AIR-GAPPED VAULT',
-        title: 'VLAN 30 · CCTV & NVR Vault',
-        rationale: 'Every exterior and interior PoE camera and the mirrored RAID-1 NVR sit inside a fully air-gapped VLAN with zero outbound internet access. Cameras cannot phone home, receive unsolicited firmware updates, or stream video outside your walls. Local NTP keeps timestamps accurate offline.',
-        hardware: ['4K PoE Turret Cameras', 'RAID-1 Local NVR', 'Dedicated PoE+ Switch Ports'],
-        posture: 'Maximum Isolation · Offline Vault',
-        wan: 'DENY ALL outbound and inbound internet traffic.',
-        rule: 'Allow RTSP/ONVIF only between cameras and NVR inside VLAN 30; viewing allowed solely from VLAN 10 & WG-0.'
+      smart: {
+        kicker: 'Isolated lane for everyday appliances',
+        title: 'Smart Controls & Appliances',
+        rationale: 'Smart TVs, thermostats, lighting hubs, and appliances are convenient, yet many quietly collect usage habits behind the scenes. We place them in their own separate lane so they keep working reliably inside your home or building without ever gaining visibility into your computers or camera recordings.',
+        examples: ['Wall Switches & Lights', 'Thermostats & Shades', 'Smart Locks & TVs'],
+        goes: 'Between your controls and the main local hub inside your building, plus only the essential updates they truly need.',
+        blocks: 'Unnecessary background tracking and any attempt to reach personal laptops, business files, or security footage.',
+        why: 'Even if a single gadget becomes outdated or compromised, the rest of your property stays completely unaffected.'
       },
-      vlan40: {
-        badge: 'SUBNET 10.10.40.0/24 // CLIENT ISOLATED',
-        title: 'VLAN 40 · Guest Network',
-        rationale: 'Gives visitors, contractors, and delivery personnel fast internet without granting visibility into your cameras, smart locks, printers, or local computers. Client-to-client isolation also prevents guest laptops from probing one another.',
-        hardware: ['Visitor Phones', 'Contractor Tablets', 'Temporary Smart Displays'],
-        posture: 'Untrusted · Internet Only',
-        wan: 'Allowed with optional bandwidth cap and DNS filtering.',
-        rule: 'Client isolation enabled; DROP ALL traffic to RFC1918 private subnets (VLAN 10, 20, 30).'
+      guests: {
+        kicker: 'Fast Wi-Fi kept completely separate',
+        title: 'Guests & Visitors',
+        rationale: 'Family visitors, clients, contractors, and delivery crews get reliable internet access through a separate doorway that never touches your private network. Visitors cannot see your cameras, office printers, smart locks, or computers—and one guest device cannot even see another guest device.',
+        examples: ['Visitor Phones', 'Client & Contractor Tablets', 'Lobby or Waiting-Room Wi-Fi'],
+        goes: 'Straight out to the internet for everyday browsing, with optional speed limits to keep business or home bandwidth smooth.',
+        blocks: 'All visibility into cameras, smart controls, shared files, printers, and every other visitor’s device.',
+        why: 'You can welcome guests freely without ever worrying about what is running on their phones or laptops.'
       },
-      wg0: {
-        badge: 'TUNNEL 10.10.99.0/24 // ZERO-PORT VPN',
-        title: 'WG-0 · Remote Config Tunnel',
-        rationale: 'Replaces insecure port-forwarding and third-party cloud relays with modern, quiet WireGuard cryptography. Owner devices reach the NVR directly from anywhere; the technician maintenance peer stays disabled until you flip the permission switch for scheduled remote configuration.',
-        hardware: ['Owner Mobile Peers', 'Owner Laptop Peer', 'Gated Dispatch Support Peer'],
-        posture: 'Key-Authenticated · Stealth Endpoint',
-        wan: 'No open TCP ports; drops all unauthenticated UDP packets silently.',
-        rule: 'Owner keys access NVR & automation UI; support peer restricted to maintenance window & fully logged.'
+      remote: {
+        kicker: 'You hold the key and the off switch',
+        title: 'Remote Support & Updates',
+        rationale: 'Instead of leaving a permanent open door into your building, remote configuration uses a private, encrypted pathway tailored specifically to your property. You can check in from your own phone anytime, while technician access stays switched off until you decide you want help—and ends the moment you flip it back off.',
+        examples: ['Owner Mobile Viewing', 'Owner Travel Laptop', 'On-Demand Dispatch Support'],
+        goes: 'Directly between approved devices and your property—never routed through third-party ad or relay networks.',
+        blocks: 'Uninvited visitors, constant background monitoring, and any unapproved changes to your settings.',
+        why: 'You get quick, convenient remote updates and peace of mind while keeping final authority over who enters your system.'
       }
     };
 
-    const badgeEl = document.getElementById('vlan-badge');
-    const titleEl = document.getElementById('vlan-title');
-    const rationaleEl = document.getElementById('vlan-rationale');
-    const hardwareEl = document.getElementById('vlan-hardware');
-    const postureEl = document.getElementById('vlan-posture');
-    const wanEl = document.getElementById('vlan-wan');
-    const ruleEl = document.getElementById('vlan-rule');
+    const kickerEl = document.getElementById('privacy-kicker');
+    const titleEl = document.getElementById('privacy-title');
+    const rationaleEl = document.getElementById('privacy-rationale');
+    const examplesEl = document.getElementById('privacy-examples');
+    const goesEl = document.getElementById('privacy-goes');
+    const blocksEl = document.getElementById('privacy-blocks');
+    const whyEl = document.getElementById('privacy-why');
 
-    const applyVlan = (key) => {
-      const zone = zones[key];
-      if (!zone) return;
+    const applyLane = (key) => {
+      const lane = lanes[key];
+      if (!lane) return;
 
       buttons.forEach((btn) => {
-        btn.setAttribute('aria-pressed', String(btn.dataset.vlan === key));
+        btn.setAttribute('aria-pressed', String(btn.dataset.privacy === key));
       });
 
-      if (badgeEl) badgeEl.textContent = zone.badge;
-      if (titleEl) titleEl.textContent = zone.title;
-      if (rationaleEl) rationaleEl.textContent = zone.rationale;
-      if (postureEl) postureEl.textContent = zone.posture;
-      if (wanEl) wanEl.textContent = zone.wan;
-      if (ruleEl) ruleEl.textContent = zone.rule;
+      if (kickerEl) kickerEl.textContent = lane.kicker;
+      if (titleEl) titleEl.textContent = lane.title;
+      if (rationaleEl) rationaleEl.textContent = lane.rationale;
+      if (goesEl) goesEl.textContent = lane.goes;
+      if (blocksEl) blocksEl.textContent = lane.blocks;
+      if (whyEl) whyEl.textContent = lane.why;
 
-      if (hardwareEl) {
-        hardwareEl.replaceChildren(
-          ...zone.hardware.map((item) => {
+      if (examplesEl) {
+        examplesEl.replaceChildren(
+          ...lane.examples.map((item) => {
             const li = document.createElement('li');
-            li.className = 'vlan-chip';
+            li.className = 'privacy-chip';
             li.textContent = item;
             return li;
           })
@@ -500,7 +499,7 @@
     };
 
     buttons.forEach((btn) => {
-      btn.addEventListener('click', () => applyVlan(btn.dataset.vlan));
+      btn.addEventListener('click', () => applyLane(btn.dataset.privacy));
     });
   }
 
@@ -532,7 +531,6 @@
       toggleBtn.addEventListener('click', runToggleAll);
     }
 
-    // Keep toggle button state synced when items open or close individually
     document.addEventListener(
       'toggle',
       (event) => {
@@ -545,23 +543,22 @@
   }
 
   /* ========================================================================
-     6. Live Architecture Brief, Accessible Validation & Confirmation Dialog
+     6. Live Recommended Setup, Accessible Validation & Confirmation Dialog
      ======================================================================== */
   function initConsultationForm() {
     const form = document.getElementById('assessment-form');
     const dialog = document.getElementById('consultation-dialog');
     if (!form || !dialog) return;
 
-    // Live Preliminary Architecture Brief
     const briefHeading = document.getElementById('brief-heading');
-    const briefHardware = document.getElementById('brief-hardware');
-    const briefVlan = document.getElementById('brief-vlan');
-    const briefRedundancy = document.getElementById('brief-redundancy');
+    const briefEquipment = document.getElementById('brief-equipment');
+    const briefPrivacy = document.getElementById('brief-privacy');
+    const briefOutage = document.getElementById('brief-outage');
     const briefRemote = document.getElementById('brief-remote');
     const briefCount = document.getElementById('brief-count');
 
     const getFormSelection = () => {
-      const propertyType = form.querySelector('input[name="property_type"]:checked')?.value || 'Single-Family Home';
+      const propertyType = form.querySelector('input[name="property_type"]:checked')?.value || 'Home / Residence';
       const scale = form.querySelector('input[name="system_scale"]:checked')?.value || 'Standard';
       const capabilities = [...form.querySelectorAll('input[name="capabilities"]:checked')].map((el) => el.value);
       return { propertyType, scale, capabilities };
@@ -573,47 +570,58 @@
 
       if (briefHeading) briefHeading.textContent = `${scale} · ${propertyType}`;
 
-      const hwParts = ['Dual-WAN gateway & managed PoE+ core'];
+      const parts = ['Private central hub'];
       if (has('cctv')) {
-        const camRange = scale === 'Compact' ? '4-camera' : scale === 'Comprehensive' ? '12–24 camera' : '8-camera';
-        hwParts.push(`${camRange} RAID-1 local NVR`);
+        const camRange = scale === 'Essential'
+          ? '4 security cameras with locked local storage'
+          : scale === 'Comprehensive'
+            ? '12–24 security cameras with expanded duplicate-drive storage'
+            : '8 security cameras with locked duplicate-drive storage';
+        parts.push(camRange);
       }
       if (has('automation')) {
-        hwParts.push(scale === 'Comprehensive' ? 'redundant local automation controllers & flush keypads' : 'local automation hub & tactile wall controls');
+        parts.push(scale === 'Comprehensive'
+          ? 'full-building lighting, climate, and lock controls'
+          : 'local lighting and lock controls');
       }
-      if (briefHardware) briefHardware.textContent = `${hwParts.join(', ')}.`;
+      if (briefEquipment) {
+        const joined = parts.length > 1
+          ? `${parts.slice(0, -1).join(', ')}, and ${parts[parts.length - 1]}`
+          : parts[0];
+        briefEquipment.textContent = `${joined}.`;
+      }
 
-      if (briefVlan) {
-        if (has('privacy')) {
-          briefVlan.textContent = '4-Zone Zero-Trust layout (Trusted VLAN 10, IoT VLAN 20, air-gapped CCTV VLAN 30, Guest VLAN 40) with local DNS telemetry filtering.';
+      if (briefPrivacy) {
+        if (has('traffic privacy')) {
+          briefPrivacy.textContent = 'Separate private lanes for cameras, personal/work devices, smart gadgets, and guests—with outside tracking blocked.';
         } else {
-          briefVlan.textContent = 'Baseline segmentation separating household traffic from cameras and smart hardware (full DNS filtering optional).';
+          briefPrivacy.textContent = 'Basic separation between everyday Wi-Fi and security equipment (full tracker blocking optional).';
         }
       }
 
-      if (briefRedundancy) {
+      if (briefOutage) {
         if (has('redundancy')) {
-          const upsSpec = scale === 'Compact'
-            ? '1000VA pure sine-wave UPS (~45–60 min runtime)'
+          const runtime = scale === 'Essential'
+            ? 'battery backup (~45–60 min runtime)'
             : scale === 'Comprehensive'
-              ? 'LiFePO4 rackmount battery bank (4–8+ hr runtime) + generator sync'
-              : '1500VA pure sine-wave rackmount UPS (~60–90 min runtime)';
-          briefRedundancy.textContent = `Fiber primary + automatic 5G/SAT failover with ${upsSpec}.`;
+              ? 'expanded battery bank (4–8+ hr runtime) with optional generator link'
+              : 'battery backup (~60–90 min runtime)';
+          briefOutage.textContent = `Main internet paired with automatic backup internet and ${runtime}.`;
         } else {
-          briefRedundancy.textContent = 'Single WAN with standard surge protection (UPS & failover strongly recommended for continuous CCTV).';
+          briefOutage.textContent = 'Standard single internet line with surge protection (battery backup recommended for continuous recording).';
         }
       }
 
       if (briefRemote) {
         if (has('remote')) {
-          briefRemote.textContent = 'Zero-port WireGuard VPN tunnel with client-gated support window, one-tap kill switch, and full edit audit log.';
+          briefRemote.textContent = 'Encrypted remote updates enabled only when you switch access on, with a full record of changes.';
         } else {
-          briefRemote.textContent = 'Local-only on-premise administration; owner-only encrypted remote viewing optional.';
+          briefRemote.textContent = 'On-site management only; optional direct phone viewing can be added anytime.';
         }
       }
 
       if (briefCount) {
-        briefCount.textContent = `${capabilities.length} of 5 core disciplines selected`;
+        briefCount.textContent = `${capabilities.length} of 5 services selected`;
       }
     };
 
@@ -695,7 +703,6 @@
       }
     };
 
-    // Start every control at aria-invalid="false" so AT doesn't announce empty required fields early
     form.querySelectorAll('input, select, textarea').forEach((el) => syncAria(el));
 
     form.addEventListener(
@@ -796,18 +803,16 @@
             document.execCommand('copy');
             ta.remove();
           }
-          if (copyStatus) copyStatus.textContent = 'Brief copied to clipboard.';
+          if (copyStatus) copyStatus.textContent = 'Summary copied to clipboard.';
         } catch {
           if (copyStatus) copyStatus.textContent = 'Select and copy the summary text above.';
         }
       });
     }
 
-    // Submit handler
     form.addEventListener('submit', (e) => {
       e.preventDefault();
 
-      // Honeypot check
       const hp = document.getElementById('company-website');
       if (hp && hp.value.trim() !== '') return;
 
@@ -824,21 +829,21 @@
       const notes = document.getElementById('project-notes')?.value.trim() || 'None provided';
 
       latestBriefText = [
-        'DISPATCH SECURITY AND AUTOMATION — ASSESSMENT BRIEF',
-        '---------------------------------------------------',
-        `Client:        ${fullName}`,
-        `Email:         ${email}`,
-        `Phone:         ${phone}`,
-        `Property:      ${propertyType}`,
-        `System Scale:  ${scale}`,
-        `Capabilities:  ${capabilities.length ? capabilities.join(', ') : 'Consultation only'}`,
+        'DISPATCH SECURITY AND AUTOMATION — CONSULTATION SUMMARY',
+        '-------------------------------------------------------',
+        `Name:              ${fullName}`,
+        `Email:             ${email}`,
+        `Phone:             ${phone}`,
+        `Property Type:     ${propertyType}`,
+        `Coverage Size:     ${scale}`,
+        `Services:          ${capabilities.length ? capabilities.join(', ') : 'General consultation'}`,
         '',
-        `Core Hardware: ${briefHardware?.textContent || ''}`,
-        `VLAN Plan:     ${briefVlan?.textContent || ''}`,
-        `Redundancy:    ${briefRedundancy?.textContent || ''}`,
-        `Remote Config: ${briefRemote?.textContent || ''}`,
+        `Equipment:         ${briefEquipment?.textContent || ''}`,
+        `Traffic Privacy:   ${briefPrivacy?.textContent || ''}`,
+        `Outage Protection: ${briefOutage?.textContent || ''}`,
+        `Remote Support:    ${briefRemote?.textContent || ''}`,
         '',
-        `Project Notes: ${notes}`
+        `Project Notes:     ${notes}`
       ].join('\n');
 
       if (summaryEl) summaryEl.textContent = latestBriefText;
@@ -852,11 +857,10 @@
     });
   }
 
-  /* Initialize all modules cleanly */
   initNavbar();
   initTabs();
-  initFailoverSimulator();
-  initVlanInspector();
+  initOutageSimulator();
+  initTrafficPrivacyExplorer();
   initAccordionControls();
   initConsultationForm();
 })();
