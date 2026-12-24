@@ -6,6 +6,7 @@
   <title>Dispatch Security and Automation | Private Security &amp; Automation for Homes and Businesses</title>
   <meta name="description" content="Dispatch Security and Automation provides private security cameras, smart automation, safe remote support, outage protection, and traffic privacy for homeowners, businesses, and enterprise properties.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <link rel="canonical" href="https://just-another-dev88.github.io/dispatch-sec/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://just-another-dev88.github.io/dispatch-sec/">
@@ -125,7 +126,7 @@
           </p>
         </div>
 
-        <ul class="capabilities-ledger">
+        <ul class="capabilities-ledger" role="list">
           <li class="capability-row">
             <div class="capability-heading-wrap">
               <svg class="service-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -137,7 +138,7 @@
             <p class="capability-desc">
               Clear, low-light security cameras mounted neatly with hidden wiring that blends into your building. Video records directly to a locked storage unit on your property with built-in people and vehicle alerts—no outside uploads and no required monthly plans.
             </p>
-            <ul class="capability-specs" aria-label="CCTV benefits">
+            <ul class="capability-specs" role="list" aria-label="CCTV benefits">
               <li>Sharp day and night video coverage</li>
               <li>Private on-site backup recording</li>
               <li>Smart alerts without cloud storage fees</li>
@@ -156,7 +157,7 @@
             <p class="capability-desc">
               Effortless everyday control of lighting, temperature, window shades, doors, and entry locks. Schedules and wall switches respond instantly inside your home or office and keep working normally even when your internet connection goes down.
             </p>
-            <ul class="capability-specs" aria-label="Automation benefits">
+            <ul class="capability-specs" role="list" aria-label="Automation benefits">
               <li>Instant response from wall controls and apps</li>
               <li>Works smoothly even offline</li>
               <li>Built for homes, offices, and facilities</li>
@@ -175,7 +176,7 @@
             <p class="capability-desc">
               Need a lighting schedule adjusted, camera alert areas refined, or system updates applied? We can handle updates safely from afar only when you turn on access—with a clear activity record and an off switch you control at any time.
             </p>
-            <ul class="capability-specs" aria-label="Remote configuration benefits">
+            <ul class="capability-specs" role="list" aria-label="Remote configuration benefits">
               <li>Private, encrypted support connection</li>
               <li>You decide when remote help is allowed</li>
               <li>Full record of every change made</li>
@@ -192,7 +193,7 @@
             <p class="capability-desc">
               Security matters most during storms and service interruptions. We pair battery backup systems with secondary cellular or satellite internet so cameras keep recording, alarms stay active, and remote notifications switch over automatically without disruption.
             </p>
-            <ul class="capability-specs" aria-label="Redundancy benefits">
+            <ul class="capability-specs" role="list" aria-label="Redundancy benefits">
               <li>Automatic backup internet switchover</li>
               <li>Battery power keeps key gear running</li>
               <li>Duplicate drives protect saved footage</li>
@@ -210,7 +211,7 @@
             <p class="capability-desc">
               Every device on your Wi-Fi or wired network shouldn't see everything else. We create invisible private lanes that block cameras from sending video out to strangers, stop smart gadgets from tracking your habits, and keep guest Wi-Fi away from your personal and business files.
             </p>
-            <ul class="capability-specs" aria-label="Traffic privacy benefits">
+            <ul class="capability-specs" role="list" aria-label="Traffic privacy benefits">
               <li>Stops hidden tracking and data leaks</li>
               <li>Keeps guests away from private files</li>
               <li>Every password and key belongs to you</li>
@@ -235,7 +236,7 @@
               <p>Commercial-grade vetted hardware, expanded battery runtime or generator integration, clear documentation, and smooth collaboration with your internal IT team.</p>
             </article>
           </div>
-          <ul class="credentials-strip" aria-label="Service assurances">
+          <ul class="credentials-strip" role="list" aria-label="Service assurances">
             <li>Licensed &amp; insured installation</li>
             <li>Commercial-grade vetted hardware</li>
             <li>Workmanship warranty included</li>
@@ -281,7 +282,7 @@
               height="864"
             >
             <figcaption>
-              <span class="editorial-kicker">Tidy Equipment Cabinet</span>
+              <span class="editorial-kicker">Equipment &amp; Cabinets</span>
               <span class="editorial-caption">Organized wiring, private video storage, protected networking, and battery backup housed in one neat, locked enclosure.</span>
             </figcaption>
           </figure>
@@ -307,36 +308,28 @@
             <p class="showcase-desc">Tap any group below to see how Dispatch gives each part of your home or business its own private lane.</p>
           </div>
 
-          <div class="selector-row traffic-selector-row" role="group" aria-label="Choose a type of traffic">
-            <button type="button" class="selector-btn" data-privacy="cameras" aria-pressed="true">Camera Footage</button>
-            <button type="button" class="selector-btn" data-privacy="devices" aria-pressed="false">Personal &amp; Business Devices</button>
-            <button type="button" class="selector-btn" data-privacy="smart" aria-pressed="false">Smart Controls &amp; Appliances</button>
-            <button type="button" class="selector-btn" data-privacy="guests" aria-pressed="false">Guests &amp; Visitors</button>
-            <button type="button" class="selector-btn" data-privacy="remote" aria-pressed="false">Remote Support &amp; Updates</button>
-          </div>
-
-          <!-- 5-Lane Isolation Visual -->
-          <div class="lane-visual" aria-label="Isolated private traffic lanes">
-            <div class="lane-box is-active" data-lane="cameras">
+          <!-- Unified Interactive 5-Lane Isolation Grid -->
+          <div class="lane-visual" role="group" aria-label="Choose a type of traffic to inspect">
+            <button type="button" class="lane-box" data-privacy="cameras" aria-pressed="true">
               <span class="lane-box-name">Camera Footage</span>
-              <span class="lane-box-state">● Viewing now</span>
-            </div>
-            <div class="lane-box" data-lane="devices">
-              <span class="lane-box-name">Personal &amp; Work</span>
-              <span class="lane-box-state">⊘ Separated</span>
-            </div>
-            <div class="lane-box" data-lane="smart">
-              <span class="lane-box-name">Smart Controls</span>
-              <span class="lane-box-state">⊘ Separated</span>
-            </div>
-            <div class="lane-box" data-lane="guests">
-              <span class="lane-box-name">Guest Wi-Fi</span>
-              <span class="lane-box-state">⊘ Separated</span>
-            </div>
-            <div class="lane-box" data-lane="remote">
-              <span class="lane-box-name">Remote Support</span>
-              <span class="lane-box-state">⊘ Separated</span>
-            </div>
+              <span class="lane-box-state"><span class="lane-box-glyph" aria-hidden="true">●</span> <span class="lane-state-text">Viewing now</span></span>
+            </button>
+            <button type="button" class="lane-box" data-privacy="devices" aria-pressed="false">
+              <span class="lane-box-name">Personal &amp; Business Devices</span>
+              <span class="lane-box-state"><span class="lane-box-glyph" aria-hidden="true">⊘</span> <span class="lane-state-text">Separated</span></span>
+            </button>
+            <button type="button" class="lane-box" data-privacy="smart" aria-pressed="false">
+              <span class="lane-box-name">Smart Controls &amp; Appliances</span>
+              <span class="lane-box-state"><span class="lane-box-glyph" aria-hidden="true">⊘</span> <span class="lane-state-text">Separated</span></span>
+            </button>
+            <button type="button" class="lane-box" data-privacy="guests" aria-pressed="false">
+              <span class="lane-box-name">Guests &amp; Visitors</span>
+              <span class="lane-box-state"><span class="lane-box-glyph" aria-hidden="true">⊘</span> <span class="lane-state-text">Separated</span></span>
+            </button>
+            <button type="button" class="lane-box" data-privacy="remote" aria-pressed="false">
+              <span class="lane-box-name">Remote Support &amp; Updates</span>
+              <span class="lane-box-state"><span class="lane-box-glyph" aria-hidden="true">⊘</span> <span class="lane-state-text">Separated</span></span>
+            </button>
           </div>
 
           <div class="privacy-sheet" id="privacy-inspector">
@@ -386,11 +379,11 @@
             <button type="button" class="selector-btn" data-scenario="cloud-out" aria-pressed="false">Cloud Service Outage</button>
           </div>
 
-          <ul class="outage-legend" aria-label="Diagram status legend">
-            <li class="legend-item"><span class="legend-badge is-ok" aria-hidden="true">✓</span> Active</li>
-            <li class="legend-item"><span class="legend-badge is-warn" aria-hidden="true">⚡</span> Running on backup</li>
-            <li class="legend-item"><span class="legend-badge is-down" aria-hidden="true">✕</span> Outage / offline</li>
-            <li class="legend-item"><span class="legend-badge is-standby" aria-hidden="true">○</span> Ready on standby</li>
+          <ul class="outage-legend" role="list" aria-label="Diagram status legend">
+            <li class="legend-item"><span class="legend-badge is-ok" aria-hidden="true"><svg class="status-svg" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Active</li>
+            <li class="legend-item"><span class="legend-badge is-warn" aria-hidden="true"><svg class="status-svg" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M9.2 1.8L3.5 9H8l-1.2 5.2L12.5 7H8l1.2-5.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span> Running on backup</li>
+            <li class="legend-item"><span class="legend-badge is-down" aria-hidden="true"><svg class="status-svg" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span> Outage / offline</li>
+            <li class="legend-item"><span class="legend-badge is-standby" aria-hidden="true"><svg class="status-svg" width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="4.8" stroke="currentColor" stroke-width="1.8"/></svg></span> Ready on standby</li>
           </ul>
 
           <!-- Responsive HTML/CSS 3-tier flow diagram (zero horizontal scroll on mobile) -->
@@ -401,17 +394,17 @@
                 <div class="flow-node is-ok" id="node-power">
                   <span class="flow-node-title">Building Power</span>
                   <span class="flow-node-sub">Main electricity supply</span>
-                  <span class="flow-node-status" id="status-power">✓ On &amp; steady</span>
+                  <span class="flow-node-status" id="status-power"><svg class="status-svg" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>On &amp; steady</span></span>
                 </div>
                 <div class="flow-node is-ok" id="node-main">
                   <span class="flow-node-title">Main Internet</span>
                   <span class="flow-node-sub">Primary home or office line</span>
-                  <span class="flow-node-status" id="status-main">✓ Connected</span>
+                  <span class="flow-node-status" id="status-main"><svg class="status-svg" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Connected</span></span>
                 </div>
                 <div class="flow-node is-standby" id="node-backup">
                   <span class="flow-node-title">Backup Internet</span>
                   <span class="flow-node-sub">Cellular or satellite</span>
-                  <span class="flow-node-status" id="status-backup">○ Ready on standby</span>
+                  <span class="flow-node-status" id="status-backup"><svg class="status-svg" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="4.8" stroke="currentColor" stroke-width="1.8"/></svg><span>Ready on standby</span></span>
                 </div>
               </div>
 
@@ -426,12 +419,12 @@
                 <div class="flow-node is-ok" id="node-battery">
                   <span class="flow-node-title">Battery Backup</span>
                   <span class="flow-node-sub">Keeps essential equipment on instantly</span>
-                  <span class="flow-node-status" id="status-battery">✓ Fully charged</span>
+                  <span class="flow-node-status" id="status-battery"><svg class="status-svg" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fully charged</span></span>
                 </div>
                 <div class="flow-node is-ok" id="node-hub">
                   <span class="flow-node-title">Dispatch Private Hub</span>
                   <span class="flow-node-sub">Routes traffic safely &amp; blocks trackers</span>
-                  <span class="flow-node-status" id="status-hub">✓ Protected &amp; running</span>
+                  <span class="flow-node-status" id="status-hub"><svg class="status-svg" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Protected &amp; running</span></span>
                 </div>
               </div>
 
@@ -446,17 +439,17 @@
                 <div class="flow-node is-ok" id="node-cam">
                   <span class="flow-node-title">Cameras &amp; Local Recorder</span>
                   <span class="flow-node-sub">Stored privately on-site</span>
-                  <span class="flow-node-status" id="status-cam">✓ Recording privately</span>
+                  <span class="flow-node-status" id="status-cam"><svg class="status-svg" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Recording privately</span></span>
                 </div>
                 <div class="flow-node is-ok" id="node-smart">
                   <span class="flow-node-title">Smart Controls</span>
                   <span class="flow-node-sub">Lights &middot; Locks &middot; Climate</span>
-                  <span class="flow-node-status" id="status-smart">✓ Responding instantly</span>
+                  <span class="flow-node-status" id="status-smart"><svg class="status-svg" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Responding instantly</span></span>
                 </div>
                 <div class="flow-node is-ok" id="node-phone">
                   <span class="flow-node-title">Direct Phone &amp; Support</span>
                   <span class="flow-node-sub">Encrypted &middot; You hold the off switch</span>
-                  <span class="flow-node-status" id="status-phone">✓ Ready when you are</span>
+                  <span class="flow-node-status" id="status-phone"><svg class="status-svg" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ready when you are</span></span>
                 </div>
               </div>
             </div>
@@ -471,22 +464,22 @@
             <dl class="telemetry-grid">
               <div class="telemetry-cell">
                 <dt class="telemetry-key">Camera Recording</dt>
-                <dd class="telemetry-val" id="tel-cctv">✓ Active on-site</dd>
+                <dd class="telemetry-val" id="tel-cctv"><svg class="status-svg" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Active on-site</span></dd>
                 <dd class="telemetry-note" id="tel-cctv-note">Video stays on your property with duplicate drive protection.</dd>
               </div>
               <div class="telemetry-cell">
                 <dt class="telemetry-key">Smart Controls</dt>
-                <dd class="telemetry-val" id="tel-auto">✓ Working normally</dd>
+                <dd class="telemetry-val" id="tel-auto"><svg class="status-svg" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Working normally</span></dd>
                 <dd class="telemetry-note" id="tel-auto-note">All wall switches, schedules, and doors respond right away.</dd>
               </div>
               <div class="telemetry-cell">
                 <dt class="telemetry-key">Power &amp; Internet</dt>
-                <dd class="telemetry-val" id="tel-power">✓ Main power &amp; internet</dd>
+                <dd class="telemetry-val" id="tel-power"><svg class="status-svg" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Main power &amp; internet</span></dd>
                 <dd class="telemetry-note" id="tel-power-note">Battery fully charged; backup internet standing by.</dd>
               </div>
               <div class="telemetry-cell">
                 <dt class="telemetry-key">Phone &amp; Support Access</dt>
-                <dd class="telemetry-val" id="tel-remote">✓ Ready when you are</dd>
+                <dd class="telemetry-val" id="tel-remote"><svg class="status-svg" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ready when you are</span></dd>
                 <dd class="telemetry-note" id="tel-remote-note">Private phone viewing works anytime; remote help stays off until enabled.</dd>
               </div>
             </dl>
@@ -538,7 +531,8 @@
 
         <div class="process-block">
           <h3 class="process-heading">How We Work</h3>
-          <ol class="process-steps">
+          <p class="process-intro">A straightforward four-step process from first walkthrough to full owner handover.</p>
+          <ol class="process-steps" role="list">
             <li class="process-step">
               <h4>Site Walkthrough</h4>
               <p>We walk your home, office, or building to map entryways, blind spots, Wi-Fi weak areas, and privacy priorities.</p>
@@ -667,6 +661,18 @@
                 No. We plan hidden cable paths before drilling, match camera mounts cleanly to your exterior walls or ceilings, and install wall switches flush into drywall, wood, or stone so everything looks intentional and uncluttered.
               </div>
             </details>
+
+            <details>
+              <summary>
+                <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 5.75L8 10.25L12.5 5.75" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>How is pricing structured, and are there ongoing fees?</span>
+              </summary>
+              <div class="accordion-body">
+                Every project is custom-quoted upfront after your walkthrough based on property size, coverage areas, wiring conditions, and backup runtime. You pay once for equipment and installation and own everything outright—with zero mandatory monthly cloud subscriptions. Optional on-demand support or ongoing check-up plans are available only if you want them.
+              </div>
+            </details>
           </div>
         </div>
       </div>
@@ -686,7 +692,7 @@
         <div class="consultation-layout">
           <form id="assessment-form" class="assessment-form" method="GET" action="#consultation" aria-label="Consultation request form">
             <noscript>
-              <p class="noscript-note">JavaScript is turned off in your browser. Please email <a href="mailto:hello@dispatchsecurity.example">hello@dispatchsecurity.example</a> directly to arrange a private consultation.</p>
+              <p class="noscript-note">JavaScript is turned off in your browser, so the summary builder is disabled to keep your personal details out of URLs and browser history. Please email <a href="mailto:hello@dispatchsecurity.example">hello@dispatchsecurity.example</a> directly to arrange a private consultation.</p>
             </noscript>
 
             <!-- Honeypot field hidden from users and assistive tech -->
@@ -761,12 +767,43 @@
               </div>
             </fieldset>
 
-            <!-- Mobile inline live preview before contact fields -->
-            <div class="mobile-brief-preview" aria-live="off">
-              <p class="brief-kicker">Your Recommended Setup</p>
-              <p class="mobile-brief-preview-title" id="mobile-brief-heading">Standard &middot; Home / Residence</p>
-              <p class="mobile-brief-preview-text" id="mobile-brief-text">Private central hub and 8 security cameras with locked duplicate-drive storage. 2 of 5 services selected.</p>
-            </div>
+            <!-- Single collapsible mobile recommendation preview (replaces duplicate card below 60rem) -->
+            <details class="mobile-brief-preview" aria-live="off">
+              <summary class="mobile-brief-summary">
+                <span class="mobile-brief-summary-copy">
+                  <span class="brief-kicker">Your Recommended Setup</span>
+                  <span class="mobile-brief-preview-title" id="mobile-brief-heading"><span class="brief-scale">Standard</span><span class="brief-divider" aria-hidden="true"> &middot; </span><span class="brief-type">Home / Residence</span></span>
+                  <span class="mobile-brief-preview-text" id="mobile-brief-text">Private central hub and 8 security cameras with locked duplicate-drive storage. 2 of 5 services selected.</span>
+                </span>
+                <span class="mobile-brief-toggle-hint">
+                  <span class="hint-closed">Full breakdown</span>
+                  <span class="hint-open">Hide details</span>
+                  <svg class="mobile-brief-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 5.75L8 10.25L12.5 5.75" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </summary>
+              <dl class="brief-list mobile-brief-list">
+                <div class="brief-row">
+                  <dt>Equipment Overview</dt>
+                  <dd id="mobile-brief-equipment">Private central hub and 8 security cameras with locked duplicate-drive storage.</dd>
+                </div>
+                <div class="brief-row">
+                  <dt>Traffic Privacy</dt>
+                  <dd id="mobile-brief-privacy">Separate private lanes for cameras, family devices, smart gadgets, and guests—with outside tracking blocked.</dd>
+                </div>
+                <div class="brief-row">
+                  <dt>Outage Protection</dt>
+                  <dd id="mobile-brief-outage">Standard internet line with surge protection (battery backup and backup internet available anytime).</dd>
+                </div>
+                <div class="brief-row">
+                  <dt>Remote Support</dt>
+                  <dd id="mobile-brief-remote">On-site management only; optional direct phone viewing can be added anytime.</dd>
+                </div>
+              </dl>
+            </details>
+
+            <p class="form-required-note">Fields marked <span class="required-mark" aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
 
             <div class="contact-grid">
               <div class="field">
@@ -777,6 +814,7 @@
                   name="full_name"
                   autocomplete="name"
                   enterkeyhint="next"
+                  maxlength="120"
                   required
                   data-error="full-name-error"
                 >
@@ -794,6 +832,7 @@
                   autocapitalize="none"
                   spellcheck="false"
                   enterkeyhint="next"
+                  maxlength="254"
                   required
                   data-error="email-error"
                 >
@@ -809,6 +848,7 @@
                   autocomplete="tel"
                   inputmode="tel"
                   enterkeyhint="next"
+                  maxlength="40"
                 >
               </div>
 
@@ -820,12 +860,13 @@
                   name="company"
                   autocomplete="organization"
                   enterkeyhint="next"
+                  maxlength="120"
                 >
               </div>
 
               <div class="field field-full">
                 <label for="project-notes">Project notes <span class="field-hint">(optional — areas to cover, existing devices, or timeline)</span></label>
-                <textarea id="project-notes" name="notes" rows="3" enterkeyhint="done"></textarea>
+                <textarea id="project-notes" name="notes" rows="3" enterkeyhint="enter" maxlength="1000"></textarea>
               </div>
             </div>
 
@@ -833,14 +874,14 @@
               <p class="form-privacy-note">
                 Your details stay in this browser to prepare a private summary you can copy or send directly via email.
               </p>
-              <button type="submit" class="btn-primary">Request Private Consultation</button>
+              <button type="submit" class="btn-primary" id="consultation-submit" disabled>Prepare Consultation Summary</button>
             </div>
           </form>
 
           <aside class="brief-card" id="brief-summary" aria-label="Your Recommended Setup">
             <div>
               <p class="brief-kicker">Your Recommended Setup</p>
-              <h3 class="brief-title" id="brief-heading">Standard &middot; Home / Residence</h3>
+              <h3 class="brief-title" id="brief-heading"><span class="brief-scale">Standard</span><span class="brief-divider" aria-hidden="true"> &middot; </span><span class="brief-type">Home / Residence</span></h3>
             </div>
 
             <dl class="brief-list">
@@ -874,15 +915,15 @@
     <div class="dialog-inner">
       <h2 id="dialog-title" class="dialog-title">Consultation Summary Ready</h2>
       <p class="dialog-lead">
-        Your tailored consultation summary is ready below. Copy it or open it directly in your email app to schedule with Dispatch Security and Automation.
+        Your tailored consultation summary is ready below. <strong>Nothing has been sent yet</strong>—open it in your email app or copy the summary to schedule with Dispatch Security and Automation.
       </p>
-      <pre class="dialog-summary" id="dialog-summary"></pre>
+      <dl class="dialog-summary-list" id="dialog-summary"></dl>
       <div class="dialog-actions">
         <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+        <a class="btn-primary" id="email-brief-link" href="mailto:hello@dispatchsecurity.example" autofocus>Open in Email App</a>
         <button type="button" class="btn-secondary" id="copy-brief-btn">Copy Summary</button>
-        <a class="btn-secondary" id="email-brief-link" href="mailto:hello@dispatchsecurity.example">Open in Email App</a>
         <form method="dialog">
-          <button class="btn-primary" value="close" autofocus>Done</button>
+          <button class="btn-quiet" value="close">Close</button>
         </form>
       </div>
     </div>
@@ -910,7 +951,7 @@
 
         <nav aria-labelledby="footer-nav-heading">
           <h2 class="footer-heading" id="footer-nav-heading">Navigation</h2>
-          <ul class="footer-links">
+          <ul class="footer-links" role="list">
             <li><a href="#services">Services</a></li>
             <li><a href="#how-it-works">How It Works</a></li>
             <li><a href="#privacy">Privacy Promise</a></li>

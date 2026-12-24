@@ -64,8 +64,9 @@ jobs:
         run: |
           rm -rf _site
           cp -r public _site
+          rm -f _site/_headers
           if [ -n "$BASE_PATH" ]; then
-            sed -i "s|href=\"/|href=\"${BASE_PATH}/|g" _site/404.html
+            sed -i -E "s|(href|src)=\"/|\1=\"${BASE_PATH}/|g" _site/404.html
           fi
 
       - name: Upload artifact
