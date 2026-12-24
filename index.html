@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dispatch Security and Automation | Private Home Security, Automation &amp; Networking</title>
+  <meta name="description" content="Dispatch Security and Automation designs local-first CCTV installation, smart home automation, zero-port remote configuration, dual-WAN and UPS redundancy, and privacy-first residential networks. Safety is our priority, with privacy as a core.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dispatch Security and Automation">
+  <meta property="og:description" content="Local-first CCTV, offline-capable smart home automation, zero-port remote configuration, redundant networking, and client-owned privacy.">
+  <meta name="theme-color" content="#14171a">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='4' fill='%2314171a' stroke='%23f4f1ea' stroke-width='1.75'/%3E%3Cpath d='M9 9h8c4.4 0 7 2.8 7 7s-2.6 7-7 7H9V9Z' fill='none' stroke='%23f4f1ea' stroke-width='1.75' stroke-linejoin='round'/%3E%3Ccircle cx='16.25' cy='16' r='2.25' fill='%234fb88a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="#top" aria-label="Dispatch Security and Automation home">
+        <svg class="logo-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="4" stroke="currentColor" stroke-width="1.75"/>
+          <path d="M9 9h8c4.4 0 7 2.8 7 7s-2.6 7-7 7H9V9Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+          <circle cx="16.25" cy="16" r="2.25" fill="hsl(157, 44%, 21%)"/>
+        </svg>
+        <span class="logo-text">
+          <span class="logo-brand">Dispatch</span>
+          <span class="logo-sub">Security &amp; Automation</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          id="menu-button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#services">Capabilities</a></li>
+          <li><a href="#architecture">Resilience Lab</a></li>
+          <li><a href="#privacy">Privacy Standard</a></li>
+          <li><a href="#faq">Specs &amp; FAQ</a></li>
+          <li><a class="nav-cta" href="#consultation">Book Assessment</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-copy">
+          <p class="eyebrow">Residential Security &middot; Automation &middot; Networking</p>
+          <h1 class="display-title" id="hero-title">Safety is our priority. Privacy is the architecture.</h1>
+          <p class="hero-sub">
+            Dispatch Security and Automation engineers local-first CCTV systems, offline-capable smart home automation, zero-port remote configuration, and redundant residential networks—keeping your household protected without handing your footage or routines to third-party clouds.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#consultation">Request a Site Assessment</a>
+            <a class="btn-link" href="#architecture">Inspect Failover Architecture <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <img
+            src="assets/hero-residence.webp"
+            alt="Contemporary concrete and cedar home at twilight blue hour with a discreet matte-black turret security camera mounted cleanly beneath the roof eaves"
+            fetchpriority="high"
+            width="1344"
+            height="756"
+          >
+          <figcaption class="hero-caption">
+            <span>Architectural perimeter coverage with concealed PoE cabling and local RAID recording.</span>
+            <span class="hero-caption-mono">DISP-ARCH-01 // ON-PREMISE</span>
+          </figcaption>
+        </figure>
+
+        <dl class="benchmark-bar" aria-label="Core engineering benchmarks">
+          <div class="benchmark-item">
+            <dt class="benchmark-value">100% Local Recording</dt>
+            <dd class="benchmark-label">On-premise RAID NVR storage with zero cloud subscription required.</dd>
+          </div>
+          <div class="benchmark-item">
+            <dt class="benchmark-value">0 Open Router Ports</dt>
+            <dd class="benchmark-label">Key-authenticated WireGuard tunnel for secure remote configuration.</dd>
+          </div>
+          <div class="benchmark-item">
+            <dt class="benchmark-value">Dual-WAN + UPS</dt>
+            <dd class="benchmark-label">Automatic ISP failover and pure sine-wave battery continuity.</dd>
+          </div>
+          <div class="benchmark-item">
+            <dt class="benchmark-value">4-Zone VLAN Isolation</dt>
+            <dd class="benchmark-label">Air-gapped camera network strictly separated from household devices.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 01 / Core Capabilities -->
+    <section class="section section-subtle" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">01 / Core Capabilities</p>
+          <h2 class="section-title" id="services-heading">Five disciplines. One unified, private home infrastructure.</h2>
+          <p class="section-lead">
+            Every system is engineered from the conduit and rack upward—integrating physical security, tactile automation, remote maintainability, continuous uptime, and strict network privacy into a single calm architecture.
+          </p>
+        </div>
+
+        <ol class="capabilities-ledger">
+          <li class="capability-row">
+            <span class="capability-index">01</span>
+            <h3 class="capability-title">CCTV Installation</h3>
+            <p class="capability-desc">
+              Discreet 4K low-light PoE cameras installed with concealed architectural cabling and color-matched mounts. All video streams terminate at a locked on-premise RAID NVR running local person and vehicle detection—no exterior cloud upload and no recurring storage fees.
+            </p>
+            <ul class="capability-specs" aria-label="CCTV technical specifications">
+              <li>4K color-at-night PoE optics</li>
+              <li>Mirrored RAID NVR enclosure</li>
+              <li>Local AI motion filtering</li>
+              <li>Hardware privacy masking</li>
+            </ul>
+          </li>
+
+          <li class="capability-row">
+            <span class="capability-index">02</span>
+            <h3 class="capability-title">Smart Home Automation</h3>
+            <p class="capability-desc">
+              Unified local orchestration for architectural lighting, climate, motorized shading, perimeter sensors, and access locks. Scenes execute on an on-site controller in under 30 milliseconds and continue operating reliably even when external internet services are down.
+            </p>
+            <ul class="capability-specs" aria-label="Smart home automation specifications">
+              <li>Sub-30ms local scene execution</li>
+              <li>Zero cloud dependency</li>
+              <li>Flush tactile wall keypads</li>
+              <li>Open, non-proprietary protocols</li>
+            </ul>
+          </li>
+
+          <li class="capability-row">
+            <span class="capability-index">03</span>
+            <h3 class="capability-title">Smart Home Remote Configuration</h3>
+            <p class="capability-desc">
+              Adjust lighting scenes, update seasonal schedules, tune camera detection zones, or push verified firmware updates from anywhere—without exposing a single open firewall port. Remote sessions run through a client-controlled WireGuard tunnel with a physical or app-level kill switch and full audit log.
+            </p>
+            <ul class="capability-specs" aria-label="Remote configuration specifications">
+              <li>Zero-port WireGuard VPN access</li>
+              <li>Permissioned support window</li>
+              <li>Session kill switch &amp; audit log</li>
+              <li>No third-party cloud relays</li>
+            </ul>
+          </li>
+
+          <li class="capability-row">
+            <span class="capability-index">04</span>
+            <h3 class="capability-title">Redundancy &amp; Continuity</h3>
+            <p class="capability-desc">
+              Protection only counts when grid power or fiber lines fail. We build multi-WAN gateways that fail over automatically from primary fiber to 5G or satellite, pure sine-wave UPS battery banks that keep cameras and gateways online through blackouts, and dual-drive RAID arrays to eliminate single-disk loss.
+            </p>
+            <ul class="capability-specs" aria-label="Redundancy specifications">
+              <li>Automatic Fiber + 5G/SAT failover</li>
+              <li>Pure sine-wave rackmount UPS</li>
+              <li>Surge-protected structured trunk</li>
+              <li>Automated local backup snapshots</li>
+            </ul>
+          </li>
+
+          <li class="capability-row">
+            <span class="capability-index">05</span>
+            <h3 class="capability-title">Privacy &amp; Network Architecture</h3>
+            <p class="capability-desc">
+              Commercial-grade residential networking structured around least privilege. Cameras and sensors live on isolated VLANs blocked from contacting the public internet, local DNS filtering strips hidden device telemetry, and every cryptographic key and administrator credential belongs exclusively to the homeowner.
+            </p>
+            <ul class="capability-specs" aria-label="Privacy and networking specifications">
+              <li>Strict 4-zone VLAN firewalling</li>
+              <li>Cameras blocked from outbound WAN</li>
+              <li>Local DNS telemetry blocking</li>
+              <li>100% client-owned encryption keys</li>
+            </ul>
+          </li>
+        </ol>
+
+        <div class="editorial-grid">
+          <figure class="editorial-card">
+            <img
+              src="assets/smart-interior.webp"
+              alt="Minimalist limewash living room with white oak millwork and a flush matte-charcoal architectural smart home keypad and brass-accented climate dial"
+              loading="lazy"
+              width="1152"
+              height="864"
+            >
+            <figcaption>
+              <span class="editorial-kicker">Interior Integration</span>
+              <span class="editorial-caption">Flush architectural wall controls and tactile dimmers that operate locally—no glowing blue screens or cloud lag.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="editorial-card">
+            <img
+              src="assets/networking-rack.webp"
+              alt="Precision-wired matte-black residential equipment rack containing a PoE network switch, local NVR storage chassis, and rackmount UPS battery backup with combed copper and black patch cables"
+              loading="lazy"
+              width="1152"
+              height="864"
+            >
+            <figcaption>
+              <span class="editorial-kicker">Structured Core Rack</span>
+              <span class="editorial-caption">Combed PoE+ switching, local RAID NVR storage, dual-WAN routing, and pure sine-wave UPS continuity in one serviceable enclosure.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / Interactive Resilience & Privacy Architecture Lab (Obsidian Band) -->
+    <section class="section obsidian-band" id="architecture" aria-labelledby="architecture-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">02 / Interactive Architecture Lab</p>
+          <h2 class="section-title" id="architecture-heading">Verify what happens when the outside world goes dark.</h2>
+          <p class="section-lead">
+            Simulate real-world failures to see how Dispatch maintains recording, automation, and private access—or inspect the exact firewall boundaries separating each VLAN inside the home.
+          </p>
+        </div>
+
+        <div class="lab-tabs">
+          <div class="lab-tablist" focusgroup="tablist nomemory" role="tablist" aria-label="Architecture Lab views">
+            <button type="button" class="lab-tab" role="tab" id="tab-failover" aria-selected="true" focusgroupstart>Failover Simulator</button>
+            <button type="button" class="lab-tab" role="tab" id="tab-vlan" aria-selected="false">VLAN Blueprint</button>
+          </div>
+
+          <div class="lab-panels">
+            <!-- Panel 1: Outage & Failover Simulator -->
+            <div role="tabpanel" id="panel-failover" aria-labelledby="tab-failover" tabindex="0">
+              <div class="tabpanel-inner">
+                <div class="selector-row" role="group" aria-label="Select outage scenario">
+                  <button type="button" class="selector-btn" data-scenario="normal" aria-pressed="true">Normal Operation</button>
+                  <button type="button" class="selector-btn" data-scenario="isp-cut" aria-pressed="false">ISP Fiber Cut</button>
+                  <button type="button" class="selector-btn" data-scenario="power-outage" aria-pressed="false">Grid Power Outage</button>
+                  <button type="button" class="selector-btn" data-scenario="cloud-outage" aria-pressed="false">Third-Party Cloud Outage</button>
+                </div>
+
+                <div class="schematic-shell">
+                  <svg class="schematic-svg" viewBox="0 0 880 280" role="img" aria-labelledby="schematic-title schematic-desc">
+                    <title id="schematic-title">Dispatch home security, automation, and failover topology</title>
+                    <desc id="schematic-desc">Interactive schematic connecting Grid Power and UPS Battery, Primary Fiber and Secondary 5G/SAT WAN, Dual-WAN Gateway, Local NVR and PoE CCTV, Local Automation Core, and Zero-Port WireGuard Remote Config Tunnel.</desc>
+
+                    <!-- Signal & Power Paths -->
+                    <path id="path-grid-ups" class="sch-path is-active" d="M 190 66 L 265 66" />
+                    <path id="path-ups-gw" class="sch-path is-active" d="M 390 100 L 390 120" />
+                    <path id="path-fiber-gw" class="sch-path is-active" d="M 190 164 L 265 164" />
+                    <path id="path-cell-gw" class="sch-path" d="M 190 232 L 230 232 L 230 184 L 265 184" />
+                    <path id="path-gw-nvr" class="sch-path is-active" d="M 515 152 L 610 152 L 610 74 L 645 74" />
+                    <path id="path-gw-auto" class="sch-path is-active" d="M 515 168 L 645 168" />
+                    <path id="path-gw-wg" class="sch-path is-active" d="M 515 186 L 610 186 L 610 236 L 645 236" />
+
+                    <!-- Column 1: External Sources -->
+                    <g id="node-grid" class="sch-node is-ok">
+                      <rect x="20" y="34" width="170" height="64" rx="6"/>
+                      <text class="sch-label" x="34" y="57">Grid Utility AC</text>
+                      <text class="sch-sub" x="34" y="74">Primary power feed</text>
+                      <text id="status-grid" class="sch-status" x="34" y="89">ONLINE · 120V/230V</text>
+                    </g>
+
+                    <g id="node-fiber" class="sch-node is-ok">
+                      <rect x="20" y="132" width="170" height="64" rx="6"/>
+                      <text class="sch-label" x="34" y="155">WAN 1 · Fiber ISP</text>
+                      <text class="sch-sub" x="34" y="172">Primary broadband</text>
+                      <text id="status-fiber" class="sch-status" x="34" y="187">ACTIVE · LOW LATENCY</text>
+                    </g>
+
+                    <g id="node-cell" class="sch-node is-ok">
+                      <rect x="20" y="206" width="170" height="58" rx="6"/>
+                      <text class="sch-label" x="34" y="228">WAN 2 · 5G / Satellite</text>
+                      <text id="status-cell" class="sch-status" x="34" y="247">STANDBY · READY</text>
+                    </g>
+
+                    <!-- Column 2: Core Continuity -->
+                    <g id="node-ups" class="sch-node is-ok">
+                      <rect x="265" y="34" width="250" height="66" rx="6"/>
+                      <text class="sch-label" x="281" y="57">Pure Sine-Wave UPS Bank</text>
+                      <text class="sch-sub" x="281" y="74">Feeds rack, NVR, gateway &amp; PoE</text>
+                      <text id="status-ups" class="sch-status" x="281" y="90">PASS-THROUGH · 100% CHARGED</text>
+                    </g>
+
+                    <g id="node-gw" class="sch-node is-ok">
+                      <rect x="265" y="120" width="250" height="90" rx="6"/>
+                      <text class="sch-label" x="281" y="146">Dispatch Dual-WAN Gateway</text>
+                      <text class="sch-sub" x="281" y="164">Firewall · 4-Zone VLAN Router</text>
+                      <text class="sch-sub" x="281" y="180">Local DNS &amp; WireGuard Endpoint</text>
+                      <text id="status-gw" class="sch-status" x="281" y="198">HEALTHY · 0 OPEN PORTS</text>
+                    </g>
+
+                    <!-- Column 3: Protected Systems -->
+                    <g id="node-nvr" class="sch-node is-ok">
+                      <rect x="645" y="34" width="215" height="80" rx="6"/>
+                      <text class="sch-label" x="661" y="58">VLAN 30 · CCTV &amp; NVR</text>
+                      <text class="sch-sub" x="661" y="75">4K PoE Cameras · RAID-1</text>
+                      <text id="status-nvr" class="sch-status" x="661" y="96">RECORDING · AIR-GAPPED</text>
+                    </g>
+
+                    <g id="node-auto" class="sch-node is-ok">
+                      <rect x="645" y="128" width="215" height="72" rx="6"/>
+                      <text class="sch-label" x="661" y="152">VLAN 20 · Automation Core</text>
+                      <text class="sch-sub" x="661" y="169">Lighting · Locks · Climate</text>
+                      <text id="status-auto" class="sch-status" x="661" y="186">LOCAL EXECUTION · &lt;30ms</text>
+                    </g>
+
+                    <g id="node-wg" class="sch-node is-ok">
+                      <rect x="645" y="210" width="215" height="58" rx="6"/>
+                      <text class="sch-label" x="661" y="232">WG-0 · Remote Config</text>
+                      <text id="status-wg" class="sch-status" x="661" y="252">ENCRYPTED · CLIENT-GATED</text>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="telemetry-panel" id="failover-telemetry" aria-live="polite">
+                  <div class="telemetry-summary">
+                    <p class="telemetry-headline" id="tel-headline">Normal Operation — All primary links nominal and isolated.</p>
+                    <p class="telemetry-detail" id="tel-detail">Video stays inside the home on RAID-1 storage, automations run locally with zero cloud dependency, and the WireGuard remote configuration interface remains key-locked with zero open firewall ports.</p>
+                  </div>
+
+                  <dl class="telemetry-grid">
+                    <div class="telemetry-cell">
+                      <dt class="telemetry-key">CCTV Recording</dt>
+                      <dd class="telemetry-val" id="tel-cctv">ACTIVE · 100% LOCAL</dd>
+                      <span class="telemetry-note" id="tel-cctv-note">Continuous 4K PoE capture to mirrored NVR drives.</span>
+                    </div>
+                    <div class="telemetry-cell">
+                      <dt class="telemetry-key">Local Automation</dt>
+                      <dd class="telemetry-val" id="tel-auto">ONLINE · 14ms LOCAL</dd>
+                      <span class="telemetry-note" id="tel-auto-note">All wall keypads, schedules, and sensors active.</span>
+                    </div>
+                    <div class="telemetry-cell">
+                      <dt class="telemetry-key">Power &amp; WAN Path</dt>
+                      <dd class="telemetry-val" id="tel-wan">AC + FIBER PRIMARY</dd>
+                      <span class="telemetry-note" id="tel-wan-note">UPS at 100%; 5G/SAT standby link monitored.</span>
+                    </div>
+                    <div class="telemetry-cell">
+                      <dt class="telemetry-key">Remote Configuration</dt>
+                      <dd class="telemetry-val" id="tel-remote">READY · WG-0 STANDBY</dd>
+                      <span class="telemetry-note" id="tel-remote-note">Owner kill switch armed; zero exposed ports.</span>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Zero-Trust VLAN Blueprint -->
+            <div role="tabpanel" id="panel-vlan" aria-labelledby="tab-vlan" hidden="until-found">
+              <div class="tabpanel-inner">
+                <div class="selector-row" role="group" aria-label="Select network VLAN zone">
+                  <button type="button" class="selector-btn" data-vlan="vlan10" aria-pressed="true">VLAN 10 &middot; Trusted Household</button>
+                  <button type="button" class="selector-btn" data-vlan="vlan20" aria-pressed="false">VLAN 20 &middot; Smart Home &amp; IoT</button>
+                  <button type="button" class="selector-btn" data-vlan="vlan30" aria-pressed="false">VLAN 30 &middot; CCTV &amp; NVR Vault</button>
+                  <button type="button" class="selector-btn" data-vlan="vlan40" aria-pressed="false">VLAN 40 &middot; Guest Network</button>
+                  <button type="button" class="selector-btn" data-vlan="wg0" aria-pressed="false">WG-0 &middot; Remote Config Tunnel</button>
+                </div>
+
+                <div class="vlan-sheet" id="vlan-inspector" aria-live="polite">
+                  <div>
+                    <div class="vlan-header">
+                      <span class="vlan-badge" id="vlan-badge">SUBNET 10.10.10.0/24 // TRUSTED</span>
+                      <h3 class="vlan-title" id="vlan-title">VLAN 10 &middot; Trusted Household</h3>
+                    </div>
+                    <p class="vlan-rationale" id="vlan-rationale">
+                      Reserved strictly for family phones, laptops, and personal workstations. Devices in this zone can initiate encrypted sessions down into the NVR and local automation controller for viewing and control, while compromised IoT or guest hardware can never initiate traffic back into personal computers.
+                    </p>
+                    <ul class="vlan-hardware-list" id="vlan-hardware" aria-label="Typical connected devices">
+                      <li class="vlan-chip">Personal Phones</li>
+                      <li class="vlan-chip">Workstations &amp; Laptops</li>
+                      <li class="vlan-chip">Encrypted Home NAS</li>
+                    </ul>
+                  </div>
+
+                  <dl class="vlan-meta">
+                    <div class="vlan-meta-row">
+                      <dt>Zone Posture</dt>
+                      <dd id="vlan-posture">High Trust · Initiator Only</dd>
+                    </div>
+                    <div class="vlan-meta-row">
+                      <dt>Outbound WAN Policy</dt>
+                      <dd id="vlan-wan">Allowed via local DNS telemetry filter (DoH/DoT enforced).</dd>
+                    </div>
+                    <div class="vlan-meta-row">
+                      <dt>Inter-VLAN Firewall Rule</dt>
+                      <dd id="vlan-rule">Allow established/related replies only; outbound access permitted to VLAN 20 &amp; VLAN 30 management ports.</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / The Privacy Covenant & Deployment Process -->
+    <section class="section" id="privacy" aria-labelledby="privacy-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">03 / The Privacy Covenant</p>
+          <h2 class="section-title" id="privacy-heading">Security without surveillance capitalism.</h2>
+          <p class="section-lead">
+            Most residential security vendors monetize your data through mandatory cloud tiers and opaque mobile apps. Dispatch builds hardware you physically own and control—backed by clear contractual boundaries.
+          </p>
+        </div>
+
+        <div class="covenant-grid">
+          <article class="covenant-item">
+            <span class="covenant-num">01</span>
+            <h3>Client-Held Master Keys</h3>
+            <p>
+              All administrator passwords, WireGuard cryptographic keys, NVR encryption passphrases, and local configuration backups are sealed in an offline handover package owned exclusively by you. We never retain shadow access or backdoor accounts.
+            </p>
+          </article>
+
+          <article class="covenant-item">
+            <span class="covenant-num">02</span>
+            <h3>Zero Mandatory Subscriptions</h3>
+            <p>
+              Continuous recording, motion intelligence, scene automation, and encrypted remote viewing run directly on hardware inside your home. Your security system never turns into a brick if you decline a monthly cloud plan.
+            </p>
+          </article>
+
+          <article class="covenant-item">
+            <span class="covenant-num">03</span>
+            <h3>Permissioned Remote Maintenance</h3>
+            <p>
+              When you request remote tuning or troubleshooting, you open a scoped WireGuard session on your terms. Every configuration adjustment is logged, and you can sever remote technician access in one tap at any moment.
+            </p>
+          </article>
+
+          <article class="covenant-item">
+            <span class="covenant-num">04</span>
+            <h3>Complete As-Built Documentation</h3>
+            <p>
+              Every project concludes with labeled rack diagrams, cable drop maps, VLAN firewall matrices, and hardware recovery instructions—ensuring your home stays maintainable for decades without vendor lock-in.
+            </p>
+          </article>
+        </div>
+
+        <div class="process-block">
+          <h3 class="process-heading">Deployment Process</h3>
+          <ol class="process-steps">
+            <li class="process-step">
+              <span class="process-index">STAGE 01</span>
+              <h3>Site &amp; Threat Assessment</h3>
+              <p>On-site walkthrough mapping blind spots, entry lines, wireless dead zones, utility paths, and household privacy priorities.</p>
+            </li>
+            <li class="process-step">
+              <span class="process-index">STAGE 02</span>
+              <h3>Network &amp; VLAN Blueprint</h3>
+              <p>Written topology covering PoE budgets, camera sightlines, UPS runtime targets, dual-WAN failover paths, and firewall rules.</p>
+            </li>
+            <li class="process-step">
+              <span class="process-index">STAGE 03</span>
+              <h3>Precision Cabling &amp; Rack Build</h3>
+              <p>Concealed structured runs, architectural camera mounting, dressed patch panels, and calibrated pure sine-wave battery protection.</p>
+            </li>
+            <li class="process-step">
+              <span class="process-index">STAGE 04</span>
+              <h3>Commissioning &amp; Handover</h3>
+              <p>Live outage failover drills, WireGuard key pairing to your personal devices, privacy verification, and printed as-built manuals.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / Specifications & FAQ Accordion -->
+    <section class="section section-subtle" id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="faq-layout">
+          <div class="faq-header">
+            <p class="eyebrow">04 / Specifications &amp; Questions</p>
+            <h2 class="section-title" id="faq-heading">Common questions from homeowners.</h2>
+            <p class="section-lead">
+              Straightforward technical answers on privacy boundaries, remote viewing, outage behavior, and architectural installation.
+            </p>
+            <button
+              type="button"
+              id="faq-toggle-all"
+              class="accordion-toggle"
+              commandfor="faq-accordion"
+              command="--toggle-all"
+              aria-expanded="false"
+            >
+              <span class="expand">Expand all</span>
+              <span class="collapse">Collapse all</span>
+            </button>
+          </div>
+
+          <div class="accordion" id="faq-accordion">
+            <details>
+              <summary>Can I view my cameras remotely on my phone without using a cloud service?</summary>
+              <div class="accordion-body">
+                Yes. Your phone pairs directly with your home gateway over an encrypted, key-authenticated WireGuard tunnel. When you open the viewer app away from home, video streams directly from your local NVR to your phone—never stopping at a manufacturer server or third-party cloud relay.
+              </div>
+            </details>
+
+            <details>
+              <summary>What happens when our fiber internet or neighborhood power goes out?</summary>
+              <div class="accordion-body">
+                Every core rack includes pure sine-wave UPS battery backup scaled for your cameras, PoE switch, NVR, and gateway—keeping recording and lighting automations uninterrupted during grid outages. When paired with dual-WAN 5G or satellite failover, alerts and encrypted remote viewing transition automatically without manual rebooting.
+              </div>
+            </details>
+
+            <details>
+              <summary>How does Dispatch handle smart home remote configuration privately?</summary>
+              <div class="accordion-body">
+                We never open inbound ports on your router or deploy permanent unmonitored remote agents. When you need a scene adjustment, schedule update, or firmware upgrade, you enable the dedicated support tunnel inside your owner controls. All edits are documented in a clear log, and disabling the switch cuts access immediately.
+              </div>
+            </details>
+
+            <details>
+              <summary>How long does UPS battery backup keep CCTV and networking running?</summary>
+              <div class="accordion-body">
+                Compact single-family builds typically target 45–90 minutes of uninterrupted NVR, PoE camera, and Wi-Fi runtime to bridge brownouts and short outages. Comprehensive and estate deployments can be sized with expanded LiFePO4 battery modules for 4–8+ hours or integrated smoothly with whole-home standby generators.
+              </div>
+            </details>
+
+            <details>
+              <summary>Can you harden and isolate smart devices we already own?</summary>
+              <div class="accordion-body">
+                In most cases, yes. During commissioning we inventory existing locks, thermostats, TVs, and voice assistants, migrate them onto the isolated Smart Home &amp; IoT VLAN (VLAN 20), strip unnecessary inter-device reachability, and apply local DNS filtering to curb telemetry—without interrupting everyday family use.
+              </div>
+            </details>
+
+            <details>
+              <summary>Will cables or camera mounts disrupt our interior finishes?</summary>
+              <div class="accordion-body">
+                No. Concealed structured cabling is planned against framing, soffit lines, and millwork before a single drill touches plaster or stone. Exterior mounts are powder-coated to match cedar, dark bronze, or concrete elevations, and interior keypads sit cleanly flush inside architectural plaster or trim.
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / Interactive Scope Builder & Consultation Request -->
+    <section class="section" id="consultation" aria-labelledby="consultation-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">05 / Begin Your Assessment</p>
+          <h2 class="section-title" id="consultation-heading">Plan your private home infrastructure.</h2>
+          <p class="section-lead">
+            Select your property profile and target capabilities to preview a preliminary architecture brief, then send a confidential assessment request.
+          </p>
+        </div>
+
+        <div class="consultation-layout">
+          <form id="assessment-form" class="assessment-form" method="POST" action="#consultation" aria-labelledby="consultation-heading" novalidate>
+            <!-- Honeypot field hidden from users and assistive tech -->
+            <div class="visually-hidden" aria-hidden="true">
+              <label for="company-website">Leave this field blank</label>
+              <input type="text" id="company-website" name="company_website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <fieldset class="form-fieldset">
+              <legend>Property Type</legend>
+              <div class="choice-grid">
+                <label class="choice-option">
+                  <input type="radio" name="property_type" value="Single-Family Home" checked>
+                  <span>Single-Family Home</span>
+                </label>
+                <label class="choice-option">
+                  <input type="radio" name="property_type" value="Estate / Multi-Structure">
+                  <span>Estate / Multi-Structure</span>
+                </label>
+                <label class="choice-option">
+                  <input type="radio" name="property_type" value="Townhouse / Condo">
+                  <span>Townhouse / Condo</span>
+                </label>
+                <label class="choice-option">
+                  <input type="radio" name="property_type" value="Home Office / Studio">
+                  <span>Home Office / Studio</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-fieldset">
+              <legend>Capabilities Needed</legend>
+              <div class="choice-grid">
+                <label class="choice-option">
+                  <input type="checkbox" name="capabilities" value="CCTV Installation" checked>
+                  <span>CCTV Installation</span>
+                </label>
+                <label class="choice-option">
+                  <input type="checkbox" name="capabilities" value="Smart Home Automation" checked>
+                  <span>Smart Home Automation</span>
+                </label>
+                <label class="choice-option">
+                  <input type="checkbox" name="capabilities" value="Smart Home Remote Configuration" checked>
+                  <span>Smart Home Remote Configuration</span>
+                </label>
+                <label class="choice-option">
+                  <input type="checkbox" name="capabilities" value="Power &amp; Dual-WAN Redundancy" checked>
+                  <span>Power &amp; Dual-WAN Redundancy</span>
+                </label>
+                <label class="choice-option">
+                  <input type="checkbox" name="capabilities" value="Privacy &amp; VLAN Network Architecture" checked>
+                  <span>Privacy &amp; VLAN Network Architecture</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-fieldset">
+              <legend>System Scale</legend>
+              <div class="choice-grid cols-3">
+                <label class="choice-option">
+                  <input type="radio" name="system_scale" value="Compact">
+                  <span>Compact</span>
+                </label>
+                <label class="choice-option">
+                  <input type="radio" name="system_scale" value="Standard" checked>
+                  <span>Standard</span>
+                </label>
+                <label class="choice-option">
+                  <input type="radio" name="system_scale" value="Comprehensive">
+                  <span>Comprehensive</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="contact-grid">
+              <div class="field">
+                <label for="full-name">Full name <span class="required-mark" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="full-name"
+                  name="full_name"
+                  autocomplete="name"
+                  enterkeyhint="next"
+                  required
+                  data-error="full-name-error"
+                >
+                <span id="full-name-error" class="error-msg">Please enter your full name.</span>
+              </div>
+
+              <div class="field">
+                <label for="email-address">Email address <span class="required-mark" aria-hidden="true">*</span></label>
+                <input
+                  type="email"
+                  id="email-address"
+                  name="email"
+                  autocomplete="email"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  enterkeyhint="next"
+                  required
+                  data-error="email-error"
+                >
+                <span id="email-error" class="error-msg">Please enter a valid email address.</span>
+              </div>
+
+              <div class="field">
+                <label for="phone-number">Phone number <span class="field-hint">(optional)</span></label>
+                <input
+                  type="tel"
+                  id="phone-number"
+                  name="phone"
+                  autocomplete="tel"
+                  inputmode="tel"
+                  enterkeyhint="next"
+                >
+              </div>
+
+              <div class="field field-full">
+                <label for="project-notes">Project notes <span class="field-hint">(optional — camera zones, existing hardware, renovation stage)</span></label>
+                <textarea id="project-notes" name="notes" rows="3" enterkeyhint="done"></textarea>
+              </div>
+            </div>
+
+            <div class="form-submit-row">
+              <p class="form-privacy-note">
+                Demo preview form: your details stay in this browser to generate a copyable assessment brief—nothing is transmitted externally.
+              </p>
+              <button type="submit" class="btn-primary">Request Confidential Assessment</button>
+            </div>
+          </form>
+
+          <aside class="brief-card" id="brief-summary" aria-label="Preliminary Architecture Brief">
+            <div>
+              <p class="brief-kicker">Live Preliminary Architecture Brief</p>
+              <h3 class="brief-title" id="brief-heading">Standard &middot; Single-Family Home</h3>
+            </div>
+
+            <dl class="brief-list">
+              <div class="brief-row">
+                <dt>Recommended Core Hardware</dt>
+                <dd id="brief-hardware">Dual-WAN gateway, 24-port PoE+ managed switch, 8-camera RAID-1 local NVR, and local automation hub.</dd>
+              </div>
+              <div class="brief-row">
+                <dt>VLAN Segmentation Plan</dt>
+                <dd id="brief-vlan">4-Zone Zero-Trust layout (Trusted VLAN 10, IoT VLAN 20, air-gapped CCTV VLAN 30, Guest VLAN 40) with local DNS filtering.</dd>
+              </div>
+              <div class="brief-row">
+                <dt>Redundancy Profile</dt>
+                <dd id="brief-redundancy">Fiber primary + automatic 5G failover with 1500VA pure sine-wave rackmount UPS (~60–90 min runtime).</dd>
+              </div>
+              <div class="brief-row">
+                <dt>Remote Configuration Mode</dt>
+                <dd id="brief-remote">Zero-port WireGuard VPN tunnel with client-gated support window and audit logging.</dd>
+              </div>
+            </dl>
+
+            <p class="brief-footer" id="brief-count">5 of 5 core disciplines selected</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native Confirmation Modal Dialog -->
+  <dialog id="consultation-dialog" class="confirm-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <h2 id="dialog-title" class="dialog-title">Preliminary Brief Prepared</h2>
+      <p class="dialog-lead">
+        Your confidential assessment brief is ready below. Because this site is running as a local preview without a connected backend, copy this brief to share with Dispatch Security and Automation during scheduling.
+      </p>
+      <pre class="dialog-summary" id="dialog-summary"></pre>
+      <div class="dialog-actions">
+        <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+        <button type="button" class="btn-secondary" id="copy-brief-btn">Copy Brief</button>
+        <form method="dialog">
+          <button class="btn-primary" value="close" autofocus>Done</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer obsidian-band">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="site-logo" href="#top" aria-label="Back to top">
+            <svg class="logo-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="28" height="28" rx="4" stroke="currentColor" stroke-width="1.75"/>
+              <path d="M9 9h8c4.4 0 7 2.8 7 7s-2.6 7-7 7H9V9Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+              <circle cx="16.25" cy="16" r="2.25" fill="hsl(155, 42%, 52%)"/>
+            </svg>
+            <span class="logo-text">
+              <span class="logo-brand">Dispatch</span>
+              <span class="logo-sub">Security &amp; Automation</span>
+            </span>
+          </a>
+          <p class="footer-tagline">
+            Safety is our priority, with privacy as a core. Local-first residential security, automation, remote configuration, and resilient networking.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Navigation</h2>
+          <ul class="footer-links">
+            <li><a href="#services">Core Capabilities</a></li>
+            <li><a href="#architecture">Resilience &amp; Privacy Lab</a></li>
+            <li><a href="#privacy">The Privacy Covenant</a></li>
+            <li><a href="#faq">Specs &amp; FAQ</a></li>
+            <li><a href="#consultation">Request Assessment</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Contact (Placeholder)</h2>
+          <div class="footer-meta">
+            <a href="mailto:hello@dispatchsecurity.example">hello@dispatchsecurity.example</a>
+            <span>Mon&ndash;Sat &middot; Private Site Consultations</span>
+            <span>By appointment only</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Dispatch Security and Automation.</span>
+        <span>Zero third-party trackers, ad pixels, or cloud analytics.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
